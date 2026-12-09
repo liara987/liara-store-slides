@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Liara Store no meetup do Devin</title>
+  <style>
+    :root { font-family: "Segoe UI", system-ui, sans-serif; color: #f6f4fb; background: #11111c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; }
+    #stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--scale, 1)); transform-origin: center; box-shadow: 0 24px 100px #0008; overflow: hidden; }
+    .slide { display: none; position: absolute; inset: 0; padding: 62px 76px 55px; background: radial-gradient(ellipse at 100% 0, #28203a, transparent 55%), #1b1a2d; flex-direction: column; }
+    .slide.active { display: flex; }
+    .slide a { color: #d0b9ff; }
+    .challenge-list { display: grid; grid-template-columns: 1.12fr 1fr; grid-template-rows: 1fr 1fr; gap: 22px 50px; list-style: none; margin: auto 0; padding: 0; }
+    .challenge-list li { align-self: center; padding: 22px 0; border-top: 1px solid #716084; font-size: 26px; text-wrap: pretty; }
+    .challenge-list strong { display: block; margin-bottom: 12px; color: #d0b9ff; font-size: 20px; }
+    .challenge-list .focus { grid-row: 1 / 3; align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-height: 280px; padding: 36px 40px; border: 1px solid #735598; border-radius: 16px; background: linear-gradient(125deg, #493460, #312841); font-size: 46px; font-weight: 650; line-height: 1.14; letter-spacing: -.025em; }
+    .challenge-list .focus strong { margin-bottom: 22px; letter-spacing: 0; }
+    .challenge-list.incident { grid-template-columns: .9fr 1.1fr; }
+    .incident .focus { grid-column: 2; font-size: 34px; }
+    .migration-details > div { background: #2d2944; border: 1px solid #57516d; border-top: 4px solid #865dc6; border-radius: 12px; padding: 26px; }
+    .cloud-migration .migration-intro { max-width: 950px; margin-bottom: 36px; color: #c4bed3; }
+    .migration-details { display: grid; grid-template-columns: 1.6fr 1fr; gap: 26px; }
+    .migration-details .migration-help { background: #342a4d; border-top-color: #b697f0; }
+    .migration-details p { font-size: 24px; margin-bottom: 0; }
+    .store-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .store-preview figure { margin: 0; }
+    .store-preview figcaption { margin-bottom: 8px; color: #e2d5ff; font-size: 17px; font-weight: 700; }
+    .store-preview-frame { height: 322px; overflow: hidden; border-radius: 12px; border: 1px solid #57516d; }
+    .store-preview-frame img { display: block; width: 100%; height: auto; }
+    .store-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 24px 0 0; padding: 0; }
+    .store-features li { padding-left: 14px; border-left: 3px solid #865dc6; font-size: 19px; color: #c4bed3; }
+    .store-features strong { display: block; margin-bottom: 5px; color: #f6f4fb; font-size: 21px; }
+    .kicker { margin: 0 0 22px; color: #b697f0; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .kicker::before { content: ""; display: inline-block; width: 11px; height: 11px; margin: 0 13px 2px 0; border-radius: 50%; background: #bd99ed; box-shadow: 0 0 0 3px #4d3b65; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 68px; line-height: 1.06; letter-spacing: -.045em; max-width: 790px; margin-bottom: 26px; }
+    h2 { font-size: 48px; line-height: 1.12; letter-spacing: -.035em; max-width: 1080px; margin-bottom: 30px; }
+    h3 { font-size: 27px; margin-bottom: 12px; }
+    p, li { font-size: 26px; line-height: 1.34; }
+    .lead { font-size: 31px; line-height: 1.27; max-width: 920px; }
+    .muted { color: #c4bed3; }
+    .accent { color: #b697f0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; flex: 1; min-height: 0; }
+    .grid2.wide-left { grid-template-columns: 1.16fr .84fr; }
+    .grid2.wide-right { grid-template-columns: .85fr 1.15fr; }
+    .stack { display: grid; gap: 20px; }
+    .stack p { margin: 0; }
+    .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 23px; }
+    .list li { padding-left: 24px; border-left: 4px solid #865dc6; }
+    .list li strong { color: #fff; }
+    .performance-points { gap: 18px; }
+    .performance-points li { font-size: 23px; }
+    .product-collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); aspect-ratio: 3 / 2; gap: 12px; margin: 0; }
+    .product-collage .product-photo { border-radius: 10px; background: url("assets/produtos.png") var(--photo-x) 9% / 493.8% auto no-repeat; }
+    .product-collage .product-photo:first-child { grid-area: 1 / 1 / span 2 / span 2; }
+    .story-photo.operation-photo { justify-self: end; width: 380px; height: 380px; object-position: center 58%; }
+    .scores { display: flex; align-items: center; gap: 25px; }
+    .score { margin: 0; text-align: center; }
+    .score b { display: grid; place-items: center; width: 142px; height: 142px; border-radius: 50%; background: radial-gradient(closest-side, #242034 90%, transparent 91%), conic-gradient(#b697f0 var(--value), #443851 0); font-size: 56px; letter-spacing: -.05em; }
+    .score figcaption { margin-top: 10px; color: #d0b9ff; font-size: 20px; }
+    .score-arrow { align-self: flex-start; margin-top: 42px; font-size: 38px; color: #b697f0; }
+    .metric-label { max-width: 465px; margin: 24px 0 0; font-size: 24px; }
+    .merge-count { display: flex; align-items: center; gap: 28px; }
+    .merge-count b { display: grid; place-items: center; flex: 0 0 180px; height: 180px; border-radius: 50%; background: #49375e; border: 2px solid #a685ce; box-shadow: 0 0 0 8px #332a43; color: #eadcff; font-size: 102px; letter-spacing: -.07em; line-height: 1; }
+    .merge-count p { max-width: 350px; margin: 0; font-size: 25px; }
+    .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; }
+    .photo.contain { object-fit: contain; }
+    .media { overflow: hidden; height: 100%; min-height: 0; }
+    .media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 10px; }
+    .media img.contain { object-fit: contain; }
+    .media.with-caption { display: flex; flex-direction: column; }
+    .media.with-caption img { height: calc(100% - 34px); }
+    .story-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .story-photo.pouch { object-position: center 42%; }
+    .story-photo.person { object-position: center 28%; }
+    .photo-fallback { display: none; width: 100%; height: 100%; align-items: center; justify-content: center; padding: 40px; background: #2d2944; border-radius: 12px; color: #cfc6df; font-size: 22px; text-align: center; }
+    .caption { font-size: 17px; line-height: 1.3; color: #a9a2ba; margin-top: 10px; }
+    .timeline { display: grid; gap: 0; margin-top: 14px; }
+    .timeline .row { display: grid; grid-template-columns: 165px 1fr; border-top: 1px solid #57516d; padding: 18px 0; align-items: baseline; }
+    .timeline .date { font-size: 23px; font-weight: 800; color: #b697f0; }
+    .timeline .event { font-size: 25px; }
+    .timeline.compact .row { padding: 9px 0; }
+    .timeline.compact .row { grid-template-columns: 225px 1fr; }
+    .timeline.compact .date { font-size: 20px; }
+    .timeline.compact .event { font-size: 22px; }
+    .milestones { display: grid; grid-template-columns: repeat(3, 1fr); margin: auto 0; }
+    .milestones .row { position: relative; display: flex; flex-direction: column; padding: 0 30px 0 0; }
+    .milestones .date { color: #d6bafa; font-size: 62px; font-weight: 650; letter-spacing: -.06em; }
+    .milestones ul { margin: 20px 0 0; padding: 36px 0 0 20px; }
+    .milestones li { margin-bottom: 8px; font-size: 24px; }
+    .milestones li::marker { color: #b697f0; }
+    .milestones .row::before { content: ""; position: absolute; left: 0; right: 0; top: 104px; height: 2px; background: #77608e; }
+    .milestones .row:last-child::before { right: 30px; background: linear-gradient(to right,#77608e,transparent); }
+    .milestones .row::after { content: ""; position: absolute; top: 98px; width: 14px; height: 14px; border-radius: 50%; background: #d6bafa; box-shadow: 0 0 0 5px #392e48; }
+    .milestones + .source { margin-top: 0; }
+    .flow { display: flex; gap: 14px; align-items: stretch; margin-top: 12px; }
+    .flow span { position: relative; flex: 1; padding: 4px 14px 12px 0; font-size: 25px; line-height: 1.25; font-weight: 650; }
+    .flow small { display: inline-block; margin-top: 4px; color: #c9c2d6; font-size: 20px; font-weight: 400; }
+    .flow > span::before { content: "→"; position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #9a7cbb; border-radius: 50%; background: #372c48; font-size: 23px; color: #e1caff; margin-bottom: 14px; }
+    .flow > span:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: 40px; width: calc(100% - 26px); height: 1px; background: #755e8c; }
+    .flow.journey { margin: auto 0 0; }
+    .journey > span:last-child::before { color: #211a30; background: #c9a8ed; }
+    .consent { max-width: 850px; margin: 55px 0 auto; padding-left: 20px; border-left: 4px solid #ab85cf; font-size: 28px; }
+    .quote { font-size: 43px; line-height: 1.21; font-weight: 600; max-width: 1020px; }
+    .source { margin-top: auto; color: #a9a2ba; font-size: 15px; }
+    .cover { padding: 0; flex-direction: row; }
+    .cover .cover-copy { width: 55%; padding: 88px 70px 70px 76px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+    .cover .cover-image { width: 45%; background: #0c0b17; position: relative; }
+    .cover .cover-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 67% center; }
+    .cover .cover-image::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1b1a2d 0%, transparent 30%); }
+    .cover h1 { font-size: 67px; }
+    .cover .byline { color: #c9c2d6; font-size: 22px; margin: 45px 0 0; }
+    .cover .byline::before { content: ""; display: inline-block; vertical-align: middle; width: 36px; height: 2px; margin-right: 14px; background: #b697f0; }
+    .cover, .closing { background: radial-gradient(ellipse at 20% 115%,#3e2c53,transparent 65%), #1b1a2d; }
+    .thank-you h2 { font-size: 112px; color: #d6bafa; margin-bottom: 0; }
+    .closing-thanks { margin: 36px 0 auto; max-width: 800px; }
+    .closing-thanks .lead { margin-bottom: 0; font-size: 32px; color: #c9c2d6; letter-spacing: -.025em; }
+    .closing-copy { padding-left: 28px; border-left: 4px solid #ab85cf; }
+    .closing-copy h3 { margin: 0 0 14px; font-size: 40px; letter-spacing: -.03em; }
+    .closing-copy p { margin: 0; font-size: 27px; }
+    .closing-offer strong { display: block; color: #d6bafa; font-size: 108px; line-height: 1; letter-spacing: -.055em; }
+    .closing-link { display: grid; justify-items: center; justify-self: center; gap: 16px; font-size: 20px; text-underline-offset: 4px; }
+    .closing-link:focus-visible { outline: 2px solid #d6bafa; outline-offset: 8px; border-radius: 12px; }
+    .closing-link img { display: block; width: 310px; height: 310px; padding: 7px; border-radius: 16px; background: white; image-rendering: pixelated; }
+    .lessons { list-style: none; margin: auto 0; padding: 0; }
+    .lessons li { display: grid; grid-template-columns: 245px 1fr; align-items: baseline; padding: 22px 0; border-top: 1px solid #635370; font-size: 28px; }
+    .lessons strong { color: #d6bafa; font-size: 45px; line-height: 1.12; letter-spacing: -.035em; }
+    .ai-roles { margin: auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+    .ai-roles p { margin: 0; }
+    .ai-roles b { display: block; margin-bottom: 14px; color: #d6bafa; font-size: 42px; letter-spacing: -.04em; }
+    .ai-roles .ai-scope { grid-column: 1 / -1; padding: 22px 0 0; border-top: 1px solid #635370; color: #c9c2d6; }
+    .ai-roles + .source { margin-top: 0; }
+    .brand { width: 62px; height: 62px; border-radius: 50%; margin-bottom: 30px; }
+    #controls { position: fixed; bottom: 16px; right: 21px; z-index: 4; display: flex; gap: 12px; align-items: center; font: 15px "Segoe UI", sans-serif; color: #bdb7cd; }
+    #controls button { color: #fff; background: #2d2a43; border: 1px solid #524d69; border-radius: 7px; font: inherit; padding: 5px 11px; cursor: pointer; }
+    #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: #8b61cd; z-index: 5; transition: width .2s; }
+    #notes { display: none; position: fixed; left: 20px; bottom: 20px; width: min(600px, 60vw); max-height: 45vh; overflow: auto; z-index: 6; padding: 18px 22px; background: #0b0b15f2; border: 1px solid #6d5c94; color: #f6f4fb; font: 18px/1.45 "Segoe UI", sans-serif; border-radius: 10px; }
+    #notes.show { display: block; }
+    #notes h3 { font-size: 18px; color: #b697f0; }
+    #notes p { font-size: 18px; }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { overflow: visible; background: #fff; }
+      #stage { position: static; transform: none; box-shadow: none; width: auto; height: auto; overflow: visible; }
+      .slide, .slide.active { display: flex; position: relative; width: 1280px; height: 720px; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #controls, #progress, #notes { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <section class="slide cover active" data-notes="Apresente-se. Conte com suas palavras como a ideia nasceu no meetup do Devin e como os créditos recebidos permitiram iniciar o projeto. O repositório documenta as entregas posteriores, mas não o valor dos créditos.">
+      <div class="cover-copy">
+        <h1>Liara Store<br><span class="accent">da ideia à loja</span></h1>
+        <p class="lead muted">Dos bottons vendidos na Oracle à loja online construída com IA</p>
+        <p class="byline">Liara Pereira Duarte</p>
+      </div>
+      <div class="cover-image"><img src="assets/hero-novo.png" alt="Banner da Liara Store com jaqueta e bottons" /></div>
+    </section>
+
+    <section class="slide" data-notes="Conte esta parte em primeira pessoa, seguindo a ordem da sua trajetória: nascimento e crescimento na periferia de São Paulo; oito anos em Minas Gerais; venda de picolés na rua dos 16 aos 19 anos; formação em Análise e Desenvolvimento de Sistemas no IFNMG; criação do canal Liara Programadora; primeira oportunidade como desenvolvedora frontend no UOL; o empreendedorismo atual na Liara Store; e, por fim, que você é neurodivergente. LinkedIn: https://www.linkedin.com/in/liara-programadora/ ; canal: https://www.youtube.com/@LiaraProgramadora .">
+      <p class="kicker">Quem sou eu</p>
+      <h2>Liara Pereira Duarte</h2>
+      <p class="lead" style="font-size:27px;margin-bottom:18px;max-width:none;white-space:nowrap">Engenheira de software, empreendedora, criadora de conteúdo e muito mais.</p>
+      <div class="timeline compact" style="margin-top:0">
+        <div class="row"><span class="date">São Paulo</span><span class="event">Nasci e cresci na periferia de São Paulo.</span></div>
+        <div class="row"><span class="date">Minas Gerais</span><span class="event">Morei por oito anos em Minas Gerais.</span></div>
+        <div class="row"><span class="date">Primeiro emprego</span><span class="event">Vendi picolé na rua dos meus 16 aos 19 anos.</span></div>
+        <div class="row"><span class="date">IFNMG</span><span class="event">Me formei em Análise e Desenvolvimento de Sistemas.</span></div>
+        <div class="row"><span class="date">YouTube</span><span class="event">Criei o <a href="https://www.youtube.com/@LiaraProgramadora" target="_blank" rel="noopener noreferrer">Liara Programadora</a>.</span></div>
+        <div class="row"><span class="date">UOL</span><span class="event">Consegui minha primeira oportunidade como desenvolvedora frontend.</span></div>
+        <div class="row"><span class="date">Hoje</span><span class="event">Comecei a empreender na Liara Store.</span></div>
+        <div class="row"><span class="date">Além disso</span><span class="event">Sou neurodivergente.</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Conte esta parte em primeira pessoa. Você começou vendendo bottons na própria Oracle. Criou memes, transformou-os em bottons e os levou em uma porta bolsinha. Use a foto para mostrar os bottons que você já vendia. Ligue essa história ao meetup, onde surgiu a proposta de levar a venda para a internet.">
+      <p class="kicker">Antes do aplicativo</p>
+      <h2>Começou com buttons em um meetup do Devin</h2>
+      <div class="grid2 wide-left">
+        <div class="stack">
+          <p class="quote" style="font-size:39px">Tive a ideia de criar bottons com memes de eventos</p>
+          <p class="muted">A venda já acontecia presencialmente.<br />A ideia de vender na internet nem passava pela minha cabeça.</p>
+        </div>
+        <div class="media"><img class="story-photo pouch" src="assets/bottons-oracle.jpg" alt="Porta bolsinha com bottons de memes" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="photo-fallback">Foto da porta bolsinha com os primeiros bottons</div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Relato da autora: no encontro do Devin, você conheceu Maximillian Arruda, engenheiro de software sênior no Itaú. Ele sugeriu usar os créditos recebidos para criar uma aplicação fullstack que levasse a venda presencial de bottons para o online. Segundo você, também destacou que esse projeto fortaleceria seu currículo para vagas. A foto foi enviada por você. LinkedIn: https://www.linkedin.com/in/maxarruda/ .">
+      <p class="kicker">O encontro</p>
+      <h2>Foi quando conheci Maximillian Arruda</h2>
+      <div class="grid2 wide-right">
+        <div class="media"><img class="story-photo person" src="assets/max.jpg" alt="Foto de Maximillian Arruda enviada pela Liara" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="photo-fallback">Foto de Maximillian Arruda</div></div>
+        <div class="stack">
+          <p style="font-size:22px"><a href="https://www.linkedin.com/in/maxarruda/" target="_blank" rel="noopener noreferrer">Maximillian Arruda</a> · engenheiro de software sênior no Itaú</p>
+          <p>Ele me deu a ideia de usar os créditos do Devin para construir uma aplicação full stack.</p>
+          <p class="muted">A proposta era fazer online o que eu já fazia pessoalmente e criar um projeto forte para mostrar em processos seletivos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Conte de onde você partiu: sua experiência era em front-end, e colocar um backend em produção e escolher uma nuvem eram desafios novos. Em seguida, mostre como você começou a organizar as ideias no diagrama.">
+      <p class="kicker">O desafio</p>
+      <h2>Decidi fazer acontecer</h2>
+      <ul class="challenge-list">
+        <li class="focus"><strong>Minha barreira inicial</strong>Sempre trabalhei com front-end.</li>
+        <li><strong>Backend em produção</strong>Nunca tinha subido um backend em produção.</li>
+        <li><strong>Nuvem</strong>Não fazia ideia de qual escolher.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-notes="Este desenho é o planejamento que você fez sem IA. Ele organiza o caminho usuário, navegador, frontend Angular, backend Node e banco Mongo. Também lista funções da vitrine, checkout, PIX, administração, estoque e vendas. Conte como tirou as ideias da cabeça, estruturou esse contexto e só então o passou para a IA. O slide documenta sua contribuição de concepção antes da implementação com Devin.">
+      <p class="kicker">Planejamento sem IA</p>
+      <h2>Primeiro organizei minhas ideias</h2>
+      <div class="media" style="height:395px;flex:none"><img class="contain" src="assets/planejamento.png" alt="Planejamento original com fluxo entre usuário, navegador, Angular, Node e MongoDB e listas de funcionalidades" /></div>
+      <p class="lead" style="font-size:26px;margin-top:14px">Depois usei esse plano como contexto para a IA.</p>
+    </section>
+
+    <section class="slide" data-notes="Esta é a captura da sessão do Devin fornecida pela Liara. Mostre que o pedido inicial fazia referência explícita à arquitetura da imagem anterior e solicitava um MVP fullstack para a Liara Store. O texto visível também diz que a aplicação seria usada inicialmente para vendas presenciais de produtos personalizados. Conte com suas palavras como transformou seu planejamento em instruções para o Devin. A captura não mostra toda a conversa; não atribua detalhes que não estejam visíveis.">
+      <p class="kicker">Sessão do Devin</p>
+      <h2>O planejamento virou contexto</h2>
+      <div class="grid2 wide-left">
+        <div class="stack">
+          <p class="quote" style="font-size:34px">“Construa a aplicação fullstack da Liara Store utilizando como referência a arquitetura exibida na imagem fornecida.”</p>
+          <p class="muted" style="font-size:24px">O pedido partiu do desenho e definiu o objetivo: um MVP real para as vendas de produtos personalizados.</p>
+        </div>
+        <div class="media"><img class="contain" src="assets/sessao-do-devin.png" alt="Captura da sessão do Devin com o pedido de implementação fullstack e a arquitetura planejada" /></div>
+      </div>
+      <p class="source">Fonte: captura da sessão do Devin</p>
+    </section>
+
+    <section class="slide" data-notes="A imagem é uma reconstrução baseada no commit ed985f8 de 24/08/2026. Os quatro produtos são ilustrativos e foram extraídos de uma captura posterior. A primeira home tinha cabeçalho simples, hero com mensagem de bottons, filtro de categorias e grade de produtos. Não chame esta imagem de screenshot histórico autêntico.">
+      <p class="kicker">24 de agosto de 2026</p>
+      <h2>A primeira home</h2>
+      <div class="grid2 wide-right">
+        <div class="stack">
+          <p>Uma vitrine pequena para validar a ideia.</p>
+          <p class="muted">Catálogo, detalhe, carrinho, pedido por PIX e área administrativa já apareciam no primeiro frontend.</p>
+        </div>
+        <div class="media with-caption"><img class="contain" src="assets/home-inicial-reconstrucao.png" alt="Reconstrução da primeira home da Liara Store" /><p class="caption">Reconstrução do layout do commit ed985f8; produtos ilustrativos</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Na auditoria de 31 de agosto, revisei metadados da loja. O título e a descrição dão contexto sobre o que a página oferece. Use 83 para 100 como resultado da auditoria técnica da home no Lighthouse mobile, com build servido localmente. A nota não mede posição, impressões ou cliques no Google. Fontes: liara-store-frontend-angular/mobile-ux-fixes.md, commit a6ca344 e https://developers.google.com/search/docs/fundamentals/seo-starter-guide.">
+      <p class="kicker">SEO · Agosto de 2026</p>
+      <h2>Preparei a vitrine para aparecer nas buscas</h2>
+      <div class="grid2" style="gap:58px">
+        <ul class="list">
+          <li><strong>Título e descrição da loja</strong><br>Deixei claro que a Liara Store vende acessórios de programação.</li>
+          <li><strong>Links para os produtos</strong><br>Cada botton tem uma página própria, acessível pelo catálogo.</li>
+        </ul>
+        <div>
+          <div class="scores">
+            <figure class="score" style="--value:83%"><b>83</b><figcaption>Antes</figcaption></figure>
+            <span class="score-arrow" aria-hidden="true">→</span>
+            <figure class="score" style="--value:100%"><b>100</b><figcaption>Depois</figcaption></figure>
+          </div>
+          <p class="metric-label">Nota técnica de SEO da página inicial no Lighthouse mobile</p>
+        </div>
+      </div>
+      <p class="source">Fonte: auditoria mobile do projeto, em ambiente local, 31/08/2026</p>
+    </section>
+
+    <section class="slide" data-notes="Retome a dúvida do slide 5 sobre qual nuvem escolher. Conte o que pareceu bom no plano gratuito, como você descobriu a restrição de uso comercial e o que precisou migrar quando a conta foi suspensa.">
+      <p class="kicker">Uma decisão ruim</p>
+      <h2>Meu backend saiu do ar</h2>
+      <ul class="challenge-list incident">
+        <li><strong>A escolha</strong>Escolhi o plano gratuito da Render, que parecia uma boa opção.</li>
+        <li><strong>A regra que eu desconhecia</strong>O plano gratuito não permitia uso comercial.</li>
+        <li class="focus"><strong>A consequência</strong>Minha conta foi suspensa. O backend saiu do ar e tive que migrar para outra nuvem.</li>
+      </ul>
+    </section>
+
+    <section class="slide cloud-migration" data-notes="Conte por que o Cloud Run era a saída mais rápida naquele momento: você já tinha conta e a configuração inicial estava pronta. Depois de conectar o GitHub, explique como foi configurar as variáveis de ambiente em uma interface nova e como a IA te ajudou nessa etapa.">
+      <p class="kicker">A migração</p>
+      <h2>Migrei para o Google Cloud Run</h2>
+      <p class="lead migration-intro">Foi a escolha mais rápida e fácil naquele momento. Eu já tinha conta e a configuração inicial estava pronta.</p>
+      <div class="migration-details">
+        <div>
+          <h3>Conectar o GitHub foi fácil</h3>
+          <p>O que deu trabalho foi configurar as variáveis de ambiente numa interface que eu nunca tinha usado.</p>
+        </div>
+        <div class="migration-help">
+          <h3>Onde a IA me ajudou?</h3>
+          <p>Navegar pela interface e configurar as variáveis de ambiente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Passe pelos destaques de outubro a dezembro. Conte como a loja evoluiu do frete e das encomendas para melhorias na compra, na medição e na vitrine. A seguir, mostre as melhorias de desempenho e como funciona o Analytics.">
+      <p class="kicker">Evolução</p>
+      <h2>Cada etapa resolveu um problema novo</h2>
+      <div class="milestones">
+        <div class="row">
+          <span class="date">Outubro</span>
+          <ul>
+            <li>Cálculo de frete</li>
+            <li>Encomendas para eventos</li>
+            <li>Nova vitrine</li>
+          </ul>
+        </div>
+        <div class="row">
+          <span class="date">Novembro</span>
+          <ul>
+            <li>Analytics da loja</li>
+            <li>Melhorias no checkout e no PIX</li>
+            <li>Ajustes no histórico de pedidos</li>
+          </ul>
+        </div>
+        <div class="row">
+          <span class="date">Dezembro</span>
+          <ul>
+            <li>Preços promocionais</li>
+            <li>Campanhas na vitrine</li>
+            <li>Ajustes na versão mobile</li>
+          </ul>
+        </div>
+      </div>
+      <p class="source">Fonte: commits e documentação dos repositórios</p>
+    </section>
+
+    <section class="slide" data-notes="Conte por que você deu prioridade ao primeiro banner. Aponte para os bottons da captura do catálogo ao explicar que as fotos mais abaixo são carregadas perto de entrar na tela. Nos novos uploads, a loja gera versões em AVIF de tamanhos diferentes para o navegador escolher a adequada. Referências: qa-evidence/hero-lcp/performance-report.md e liara-store-frontend-angular/docs/images-stage-a.md.">
+      <p class="kicker">Desempenho da loja</p>
+      <h2>Escolher ficou mais rápido</h2>
+      <div class="grid2 wide-left">
+        <ul class="list performance-points">
+          <li><strong>Primeiro banner com prioridade</strong><br>Fiz a imagem do primeiro banner começar a carregar antes.</li>
+          <li><strong>Fotos sob demanda</strong><br>As fotos mais abaixo carregam à medida que a pessoa rola a página.</li>
+          <li><strong>Novas fotos mais leves</strong><br>As novas fotos ganham versões em AVIF em tamanhos diferentes.</li>
+        </ul>
+        <figure class="product-collage" aria-label="Fotos de três bottons do catálogo da Liara Store">
+          <div class="product-photo" style="--photo-x:66%" role="img" aria-label="Botton Rubber Duck Debugging"></div>
+          <div class="product-photo" style="--photo-x:34%" role="img" aria-label="Botton Golang"></div>
+          <div class="product-photo" style="--photo-x:98%" role="img" aria-label="Botton Vibe Coding"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Mostre como o Google Analytics 4 foi instrumentado em novembro para entender a jornada. O visitante precisa aceitar a medição. O navegador registra a navegação e as etapas até o checkout. O backend envia compras PIX depois que o pagamento é aprovado e o estoque foi confirmado. Use as etapas como exemplos de eventos, sem apresentar números de tráfego ou conversão. Fonte: liara-store-frontend-angular/docs/ga4.md e commits 2056593 e 7fa6aa7.">
+      <p class="kicker">Google Analytics 4 · Novembro de 2026</p>
+      <h2>Passei a medir a jornada de compra</h2>
+      <div class="flow journey">
+        <span>Catálogo<br /><small>visualizações e cliques</small></span>
+        <span>Produto e carrinho<br /><small>produtos vistos e itens adicionados</small></span>
+        <span>Checkout<br /><small>início da finalização da compra</small></span>
+        <span>Compra<br /><small>PIX confirmado pelo backend</small></span>
+      </div>
+      <p class="consent">A medição é ativada quando a pessoa dá consentimento.</p>
+      <p class="source">Fonte: documentação de Analytics do projeto</p>
+    </section>
+
+    <section class="slide" data-notes="Compare as capturas de 8 de dezembro de 2026 com a primeira home. Em seguida, explique como a loja atual funciona e como os pedidos são produzidos. Mostre as campanhas e a busca na página inicial, depois a foto, o preço promocional, o estoque e a escolha de quantidade na página do Rubber Duck. O catálogo tem filtro por categoria e ordenação por preço. A loja também recebe pedidos de orçamento para encomendas em lote. Fontes: https://www.liarastore.com.br/ e https://www.liarastore.com.br/produto/rubber-duck.">
+      <p class="kicker">Vitrine e catálogo</p>
+      <h2>A loja hoje</h2>
+      <div class="store-preview">
+        <figure>
+          <figcaption>Página inicial</figcaption>
+          <div class="store-preview-frame"><img src="assets/loja-atual-home.png" alt="Página inicial da Liara Store com barra de busca e a campanha Seu setup tem a sua cara" /></div>
+        </figure>
+        <figure>
+          <figcaption>Página de produto</figcaption>
+          <div class="store-preview-frame"><img src="assets/loja-atual-produto.png" alt="Página do botton Rubber Duck com foto, preço promocional, estoque, quantidade e botão de adicionar ao carrinho" /></div>
+        </figure>
+      </div>
+      <ul class="store-features">
+        <li><strong>Encontre</strong>Busca, categorias e ordenação por preço</li>
+        <li><strong>Escolha</strong>Fotos, tamanhos, promoções e estoque</li>
+        <li><strong>Compre ou encomende</strong>Carrinho e orçamento para encomendas em lote</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-notes="Mostre a tela atual de produtos do admin. A partir dela, explique como você cadastra e edita produtos, ajusta preços e estoque e controla o que aparece na vitrine. A busca, os filtros por categoria e estoque e a ordenação ajudam a encontrar os itens. No menu lateral, a visão geral permite acompanhar as vendas e o estoque baixo, e Pedidos reúne o acompanhamento da produção e do envio.">
+      <p class="kicker">Área administrativa</p>
+      <h2>O admin hoje</h2>
+      <div class="grid2" style="grid-template-columns:1.4fr 1fr;gap:36px">
+        <div class="media" style="height:390px;border:1px solid #57516d;border-radius:12px">
+          <img class="contain" src="assets/admin-atual-produtos.png" alt="Admin da Liara Store com busca, filtros e controles de preço, estoque e status dos produtos" />
+        </div>
+        <ul class="list" style="gap:22px">
+          <li style="font-size:23px"><strong>Gerenciar o catálogo</strong><br>Cadastrar e editar produtos, preços e disponibilidade.</li>
+          <li style="font-size:23px"><strong>Controlar o estoque</strong><br>Ajustar quantidades e encontrar itens com busca e filtros.</li>
+          <li style="font-size:23px"><strong>Acompanhar a operação</strong><br>Consultar vendas e acompanhar os pedidos até o envio.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Arquitetura confirmada em src/app/app.routes.ts, app.config.ts, core/cart.service.ts e styles.css. O frontend usa Angular e TypeScript; componentes standalone são carregados por rota. A pasta features separa loja e administração; core reúne serviços, guards e interceptor. O carrinho usa signals e localStorage, mas valores no navegador são estimativas: a API calcula o total oficial. Tailwind CSS aparece em styles.css para estilos e tokens. As razões apresentadas são benefícios da arquitetura observada, não uma declaração documentada da motivação original. A documentação atual do Angular explica que rotas lazy loaded podem reduzir o JavaScript inicial. SSR da home existe no código, mas depende de runtime de servidor e não deve ser apresentado como ativo no deploy estático.">
+      <p class="kicker">A arquitetura atual do frontend</p>
+      <h2>Como a loja funciona no navegador</h2>
+      <div class="flow">
+        <span>Telas<br><small>loja e admin</small></span>
+        <span>Serviços core<br><small>carrinho, sessão, HTTP</small></span>
+        <span>API<br><small>dados e pedidos</small></span>
+      </div>
+      <div class="grid2" style="margin-top:28px;align-items:start;gap:42px">
+        <ul class="list" style="gap:17px">
+          <li><strong>Angular + TypeScript</strong><br>componentes e contratos tipados para evoluir as telas</li>
+          <li><strong>Rotas sob demanda</strong><br>carregam cada página quando ela é acessada</li>
+        </ul>
+        <ul class="list" style="gap:17px">
+          <li><strong>Signals + serviços</strong><br>estado reativo e lógica compartilhada do carrinho</li>
+          <li><strong>Tailwind CSS</strong><br>estilos responsivos e identidade visual consistente</li>
+        </ul>
+      </div>
+      <p class="source">Fonte: código do frontend e documentação do Angular</p>
+    </section>
+
+    <section class="slide" data-notes="Arquitetura confirmada em src/app.ts, src/routes.ts, src/middlewares/validate.middleware.ts, src/modules/orders/order.service.ts, modelos e package.json do backend. Node.js/Express expõe a API, rotas organizadas por domínio chamam serviços, Zod valida dados de entrada e Mongoose persiste documentos no MongoDB. O serviço de pedidos recalcula preços e confere estoque a partir do banco, sem confiar no total enviado pelo navegador. Cloudinary, Mercado Pago, Melhor Envio e SMTP são acessados pelo servidor. As justificativas do slide descrevem o papel que cada tecnologia cumpre na implementação; não atribuir essas razões a uma decisão histórica específica sem relato da Liara. A documentação do Express descreve routers/middlewares e a do Mongoose descreve schemas/modelos.">
+      <p class="kicker">A arquitetura atual do backend</p>
+      <h2>Onde as regras da compra vivem</h2>
+      <div class="flow">
+        <span>Rotas Express<br><small>produtos, pedidos, admin</small></span>
+        <span>Validação e serviços<br><small>regras de negócio</small></span>
+        <span>MongoDB<br><small>dados persistidos</small></span>
+      </div>
+      <div class="grid2" style="margin-top:28px;align-items:start;gap:42px">
+        <ul class="list" style="gap:17px">
+          <li><strong>Node.js + Express + TypeScript</strong><br>API modular, rotas e middlewares</li>
+          <li><strong>Zod</strong><br>valida os dados antes de executar as regras</li>
+        </ul>
+        <ul class="list" style="gap:17px">
+          <li><strong>MongoDB + Mongoose</strong><br>modela e guarda produtos, pedidos e pagamentos</li>
+          <li><strong>Integrações no servidor</strong><br>imagens, PIX, frete e e-mail com credenciais protegidas</li>
+        </ul>
+      </div>
+      <p class="source">Fonte: código e README do backend</p>
+    </section>
+
+    <section class="slide" data-notes="Mostre a bancada da foto e conte o que acontece fora da tela. Aponte para a prensa e explique como os bottons são montados. Depois fale de como você separa e embala os itens de cada pedido e prepara os pacotes para envio. Depois da operação, retome brevemente como a IA ajudou a construir esse processo.">
+      <p class="kicker">Operação física</p>
+      <h2>Há uma loja por trás da vitrine</h2>
+      <div class="grid2 wide-left">
+        <ul class="list">
+          <li><strong>Produção</strong><br>Monto os bottons na prensa.</li>
+          <li><strong>Embalagem</strong><br>Separo e protejo as peças de cada pedido.</li>
+          <li><strong>Envio</strong><br>Preparo os pacotes e despacho os pedidos.</li>
+        </ul>
+        <img class="story-photo operation-photo" src="assets/bancada-de-producao.jpg" alt="Bancada da Liara Store com prensa azul, balança e bottons embalados" />
+      </div>
+    </section>
+
+    <section class="slide" data-notes="O histórico registra 19 merges de branches devin/ no começo. O repositório raiz contém instruções para agentes de QA, code review, segurança e performance, além de relatórios gerados por esses fluxos. Não há integração de LLM no caminho de compra identificada no código inspecionado. A IA aqui aparece no processo de desenvolvimento, não como chatbot da loja.">
+      <p class="kicker">IA no projeto</p>
+      <h2>IA como parte do desenvolvimento</h2>
+      <div class="ai-roles">
+        <p><b>Devin</b>Ajudou a tirar o MVP do papel e a iterar nas primeiras semanas.</p>
+        <p><b>Agentes especializados</b>Orientam QA, revisão, segurança e performance.</p>
+        <p class="ai-scope">A loja não depende de um modelo de IA para concluir uma compra.</p>
+      </div>
+      <p class="source">Fonte: histórico Git, AGENTS.md e instruções em agents/</p>
+    </section>
+
+    <section class="slide" data-notes="Esta é uma síntese para a palestra, não uma citação literal da autora. Ajuste a fala para refletir sua experiência: especificar intenção, conferir evidência, testar casos críticos e escolher o próximo problema. Evite prometer que IA garante qualidade.">
+      <p class="kicker">Aprendizado</p>
+      <h2>Aprendizados do projeto</h2>
+      <ul class="lessons">
+        <li><strong>Descrever</strong> o problema antes de pedir código.</li>
+        <li><strong>Revisar</strong> os fluxos que mexem com dinheiro, estoque e conta.</li>
+        <li><strong>Conferir</strong> as regras da hospedagem antes de colocar a loja no ar.</li>
+      </ul>
+    </section>
+
+    <section class="slide closing thank-you" data-notes="Retome como a conversa no meetup virou uma loja. Agradeça ao público e abra para perguntas.">
+      <p class="kicker">Encerramento</p>
+      <h2>Obrigada!</h2>
+      <div class="closing-thanks">
+        <p class="lead">A conversa que começou no meetup virou uma loja e continua evoluindo.</p>
+      </div>
+    </section>
+
+    <section class="slide closing" data-notes="Convide o público a acompanhar suas redes. O QR code abre o Linktree da Liara Programadora.">
+      <p class="kicker">Contato</p>
+      <h2>Minhas redes sociais</h2>
+      <div class="grid2">
+        <div class="closing-copy">
+          <h3>Liara Programadora</h3>
+          <p class="muted">Encontre meus perfis no Linktree.</p>
+        </div>
+        <a class="closing-link" href="https://linktr.ee/liaraprogramadora" target="_blank" rel="noopener noreferrer">
+          <img src="assets/linktree-qr.png" alt="" />
+          <span>linktr.ee/liaraprogramadora</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="slide closing" data-notes="Convide o público a abrir a loja pelo QR code. Conte que a loja inteira está com 60% de desconto e que o frete é grátis para quem comprar pessoalmente.">
+      <p class="kicker">Oferta</p>
+      <h2>Visite a Liara Store</h2>
+      <div class="grid2">
+        <div class="closing-copy closing-offer">
+          <h3><strong>60% OFF</strong> na loja inteira</h3>
+          <p>Comprando pessoalmente, o frete é grátis.</p>
+        </div>
+        <a class="closing-link" href="https://www.liarastore.com.br/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/loja-qr.png" alt="" />
+          <span>www.liarastore.com.br</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <div id="notes" aria-live="polite"></div>
+  <div id="controls"><span id="counter"></span><button id="prev" aria-label="Slide anterior">←</button><button id="next" aria-label="Próximo slide">→</button><button id="notesButton" aria-label="Mostrar notas">Notas</button></div>
+  <div id="progress"></div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let current = 0;
+    const stage = document.getElementById('stage');
+    const notes = document.getElementById('notes');
+    function scale() { stage.style.setProperty('--scale', Math.min(innerWidth / 1280, innerHeight / 720)); }
+    function show(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+      document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+      document.getElementById('progress').style.width = `${((current + 1) / slides.length) * 100}%`;
+      notes.innerHTML = `<h3>Notas do slide ${current + 1}</h3><p>${slides[current].dataset.notes}</p>`;
+      location.hash = `slide-${current + 1}`;
+    }
+    document.getElementById('prev').onclick = () => show(current - 1);
+    document.getElementById('next').onclick = () => show(current + 1);
+    document.getElementById('notesButton').onclick = () => notes.classList.toggle('show');
+    addEventListener('keydown', e => {
+      if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); show(current + 1); }
+      if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }
+      if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(slides.length - 1);
+    });
+    addEventListener('resize', scale);
+    scale();
+    const initial = Number(location.hash.match(/slide-(\d+)/)?.[1] || 1) - 1;
+    show(initial);
+  </script>
+</body>
+</html>

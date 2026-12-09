@@ -1,0 +1,4 @@
+*.zip
+*.md
+preview-*.png
+prepare-assets.mjs
